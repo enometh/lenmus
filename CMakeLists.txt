@@ -333,15 +333,15 @@ elseif(APPLE)
 endif()
 
 # compiler
-if(MSVC)
-    set( LENMUS_COMPILER_MSVC "1")
-    set( LENMUS_COMPILER_GCC "0")
-elseif(CMAKE_COMPILER_IS_GNUCC)
-    set( LENMUS_COMPILER_MSVC "0")
-    set( LENMUS_COMPILER_GCC "1")
-elseif(APPLE)    #???  set( LENMUS_COMPILER_MSVC "0") seems to be necessary.  Does  LENMUS_COMPILER_GCC  need to be defined?
-     set( LENMUS_COMPILER_MSVC "0")
-     set( LENMUS_COMPILER_GCC "0")
+if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+    set( LENMUS_COMPILER_MSVC  "1")
+else()
+    set( LENMUS_COMPILER_MSVC  "0")
+endif()
+if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set( LENMUS_COMPILER_GCC  "1")
+else()
+    set( LENMUS_COMPILER_GCC  "0")
 endif()
 
 # build type
