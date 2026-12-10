@@ -20,7 +20,7 @@ find_program( GZIP_EXECUTABLE gzip )
 if (GZIP_EXECUTABLE AND NOT CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
     message(STATUS "  gzip found. Man page will be compressed.")
     set (MAN_INSTALL ${CMAKE_CURRENT_BINARY_DIR}/${MAN_NAME}.gz )
-    execute_process(COMMAND ${GZIP_EXECUTABLE} ${MAN_UNCOMPRESSED})
+    execute_process(COMMAND ${GZIP_EXECUTABLE} -f ${MAN_UNCOMPRESSED})
 else() # system is OpenBSD or gzip not found
     message(STATUS "  System is OpenBSD or gzip not found: Man page will not be compressed.")
     set (MAN_INSTALL ${MAN_UNCOMPRESSED} )
