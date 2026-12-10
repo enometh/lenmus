@@ -107,7 +107,7 @@ ApplicationScope::~ApplicationScope()
     }
 
     //LAST ONE TO DELETE as any previous object could need it to save data
-    delete m_pPrefs;
+    // delete m_pPrefs;
 }
 
 //---------------------------------------------------------------------------------------
