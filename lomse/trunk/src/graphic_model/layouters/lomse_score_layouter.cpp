@@ -1643,13 +1643,13 @@ void LinesBreakerOptimal::compute_optimal_break_sequence()
                 //try system formed by columns {ci,...,cj-1}
 
                 bool fSystemBreak = m_pScoreLyt->column_has_system_break(j-1);
-                float newPenalty;
+                float newPenalty = 0.0f;
                 if (fSystemBreak)
                 {
                     newPenalty = 0.0f;
                     prevPenalty = 0.0f;
                 }
-                else
+                else if (i < j-1)
                 {
                     newPenalty = m_pSpAlgorithm->determine_penalty_for_line(iSystem, i, j-1);
                     if (newPenalty < 0.0f)
