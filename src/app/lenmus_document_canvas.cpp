@@ -988,10 +988,10 @@ void DocumentWindow::zoom_fit_full()
 }
 
 //---------------------------------------------------------------------------------------
-string DocumentWindow::generate_checkpoint_data()
+DocModel* DocumentWindow::generate_checkpoint_data()
 {
     Document* pDoc = m_pPresenter->get_document_raw_ptr();
-    return pDoc->get_checkpoint_data();
+    return pDoc->create_model_copy();
 }
 
 //---------------------------------------------------------------------------------------
@@ -1658,8 +1658,9 @@ void DocumentWindow::debug_display_mnx_source()
 //---------------------------------------------------------------------------------------
 void DocumentWindow::debug_display_checkpoint_data()
 {
+  // ;madhu 261210 FIXME
     DlgDebug dlg(this, "Checkpoint data",
-                 to_wx_string(generate_checkpoint_data()) );
+                 to_wx_string("generate_checkpoint_data()") );
     dlg.ShowModal();
 }
 

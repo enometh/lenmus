@@ -215,7 +215,7 @@ protected:
     string generate_ldp_source();
     string generate_lmd_source(int scoreFormat);
     string generate_mnx_source();
-    string generate_checkpoint_data();
+    DocModel* generate_checkpoint_data();
     string dump_cursor();
     string dump_selection();
 
