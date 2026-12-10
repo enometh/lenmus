@@ -287,7 +287,7 @@ void IdfyNotesCtrol::EnableButtons(bool fEnable)
             m_pAnswerButton[iB]->set_visible(true);
         }
     }
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 
 }
 

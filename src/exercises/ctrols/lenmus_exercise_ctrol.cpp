@@ -1053,7 +1053,7 @@ void CompareScoresCtrol::PlayScore(int nIntv, bool fVisualTracking)
     m_nNowPlaying = nIntv;
     Colors* pColors = m_appScope.get_colors();
     set_button_color(nIntv, pColors->Highlight() );
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
     m_pDoc->notify_if_document_modified();
 
     //play the score
@@ -1103,7 +1103,7 @@ void CompareScoresCtrol::on_end_of_playback()
     Colors* pColors = m_appScope.get_colors();
     set_button_color(0, pColors->Normal() );
     set_button_color(1, pColors->Normal() );
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
     m_pDoc->notify_if_document_modified();
 }
 

@@ -193,7 +193,7 @@ void IdfyCadencesCtrol::on_settings_changed()
     {
          iB = DisplayButton(iB, k_cadence_half, k_cadence_last_half, _("Half cadence"));
     }
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 
 //    if (m_pConstrains->is_theory_mode())
 //        new_problem();

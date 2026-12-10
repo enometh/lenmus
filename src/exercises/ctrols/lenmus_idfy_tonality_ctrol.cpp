@@ -199,7 +199,7 @@ void IdfyTonalityCtrol::on_settings_changed()
         iB++;
     }
 
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 
 //    if (m_pConstrains->is_theory_mode())
 //        new_problem();

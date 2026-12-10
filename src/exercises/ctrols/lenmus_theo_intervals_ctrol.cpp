@@ -984,7 +984,7 @@ void IdfyIntervalsCtrol::reconfigure_keyboard()
             m_pRowLabel[iRow]->set_visible(false);
         }
     }
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 }
 
 //---------------------------------------------------------------------------------------

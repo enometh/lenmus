@@ -201,7 +201,7 @@ void EarIntervalsCtrol::on_settings_changed()
         for (int iB = m_nValidIntervals; iB < k_num_buttons; iB++)
             m_pAnswerButton[iB]->set_visible(false);
     }
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 
 //    if (m_pConstrains->is_theory_mode())
 //        new_problem();

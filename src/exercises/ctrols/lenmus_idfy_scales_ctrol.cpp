@@ -205,7 +205,7 @@ void IdfyScalesCtrol::on_settings_changed()
     if (m_pConstrains->IsValidGroup(k_scale_group_other))
          iB = ReconfigureGroup(iB, est_LastGreek+1, est_Max-1, _("Other scales:"));
 
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 
 //    if (m_pConstrains->is_theory_mode())
 //        new_problem();

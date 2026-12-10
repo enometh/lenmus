@@ -83,7 +83,7 @@ void ProblemDisplayer::set_problem_score(ImoScore* pScore)
         m_pProblemScore = pScore;
         m_pWrapper->append_child_imo(pScore);
         pScore->set_style( m_pDoc->get_default_style() );
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
     }
 }
 
@@ -97,7 +97,7 @@ void ProblemDisplayer::set_solution_score(ImoScore* pScore)
         m_pSolutionScore = pScore;
         m_pWrapper->append_child_imo(pScore);
         pScore->set_style( m_pDoc->get_default_style() );
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
     }
 }
 
@@ -108,7 +108,7 @@ void ProblemDisplayer::remove_problem_score()
     {
         m_pWrapper->remove_child_imo(m_pProblemScore);
         delete m_pProblemScore;
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
         m_pProblemScore = nullptr;
     }
 }
@@ -120,7 +120,7 @@ void ProblemDisplayer::remove_solution_score()
     {
         m_pWrapper->remove_child_imo(m_pSolutionScore);
         delete m_pSolutionScore;
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
         m_pSolutionScore = nullptr;
     }
 }
@@ -134,7 +134,7 @@ void ProblemDisplayer::set_problem_text(const string& msg, ImoStyle* pStyle)
         pStyle = m_pDoc->get_default_style();
     m_pProblemPara = m_pWrapper->add_paragraph(pStyle);
     m_pProblemPara->add_text_item(msg, pStyle);
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 }
 
 //---------------------------------------------------------------------------------------
@@ -143,7 +143,7 @@ void ProblemDisplayer::remove_problem_text()
     if (m_pProblemPara)
     {
         m_pWrapper->remove_item(m_pProblemPara);
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
         delete m_pProblemPara;
         m_pProblemPara = nullptr;
     }
@@ -158,7 +158,7 @@ void ProblemDisplayer::set_solution_text(const string& msg, ImoStyle* pStyle)
         pStyle = m_pDoc->get_default_style();
     m_pSolutionPara = m_pWrapper->add_paragraph(pStyle);
     m_pSolutionPara->add_text_item(msg, pStyle);
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 }
 
 //---------------------------------------------------------------------------------------
@@ -167,7 +167,7 @@ void ProblemDisplayer::remove_solution_text()
     if (m_pSolutionPara)
     {
         m_pWrapper->remove_item(m_pSolutionPara);
-        m_pDoc->set_dirty();
+        m_pDoc->get_doc_model()->set_dirty();
         delete m_pSolutionPara;
         m_pSolutionPara = nullptr;
     }

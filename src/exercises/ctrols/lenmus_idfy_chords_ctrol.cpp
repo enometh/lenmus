@@ -264,7 +264,7 @@ void IdfyChordCtrol::on_settings_changed()
            }
         }
     }
-    m_pDoc->set_dirty();
+    m_pDoc->get_doc_model()->set_dirty();
 }
 
 //---------------------------------------------------------------------------------------
