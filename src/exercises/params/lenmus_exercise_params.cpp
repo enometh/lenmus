@@ -45,10 +45,10 @@ EBookCtrolParams::EBookCtrolParams(EBookCtrolOptions* pConstrains)
 }
 
 //---------------------------------------------------------------------------------------
-void EBookCtrolParams::process_params(std::list<ImoParamInfo*>& params)
+void EBookCtrolParams::process_params(const std::list<ImoParamInfo*>& params)
 {
-    std::list<ImoParamInfo*>::iterator it;
-    for (it = params.begin(); it != params.end(); ++it)
+  // std::list<ImoParamInfo*>::iterator it;
+    for (auto it = params.begin(); it != params.end(); ++it)
     {
         process(*it);
     }

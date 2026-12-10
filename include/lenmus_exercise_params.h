@@ -52,7 +52,7 @@ protected:
 public:
     virtual ~EBookCtrolParams() {}
 
-    void process_params(std::list<ImoParamInfo*>& params);
+    void process_params(const std::list<ImoParamInfo*>& params);
 
     void parse_keys(const string& sParamValue, KeyConstrains* pKeys);
     void parse_chords(const string& sParamValue, bool* pfValidChords);
