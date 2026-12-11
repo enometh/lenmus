@@ -2491,6 +2491,11 @@ void ColumnDataGourlay::determine_approx_sff_for(float F)
 //                  << ", slope=" << m_slope << endl;
     }
 
+    if (cFiMin == 0) {
+      fprintf(stderr, "MITIGATE:determine_approx_sff_for: mitigate divide by zero\n");
+      return;
+    }
+
     //if F is lower than minimum force for all springs, use the
     //slope for minimum force at which the column will react
     if (m_slope == 0.0f)
