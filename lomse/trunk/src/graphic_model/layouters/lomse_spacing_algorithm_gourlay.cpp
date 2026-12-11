@@ -599,6 +599,10 @@ void SpAlgGourlay::justify_system(int iFirstCol, int iLastCol, LUnits uSpaceIncr
         sum += m_columns[i]->m_slope;
         minF = max(minF, m_columns[i]->m_minFi);
     }
+    if (sum == 0) {
+      fprintf(stderr, "MITIGATE: justify_system: returning\n");
+      return;
+    }
     float c = 1.0f / sum;
 
     //determine force to apply to get desired extent
