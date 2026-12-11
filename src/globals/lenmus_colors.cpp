@@ -37,7 +37,9 @@ Colors::Colors(ApplicationScope& appScope)
 //---------------------------------------------------------------------------------------
 Colors::~Colors()
 {
-    save_user_preferences();
+#if 0 // do this when quitting and not inside a destructor
+     save_user_preferences();
+#endif
 }
 
 //---------------------------------------------------------------------------------------

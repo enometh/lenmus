@@ -41,6 +41,7 @@
     #include "lenmus_test_runner.h"
     #include <UnitTest++.h>
 #endif
+#include "lenmus_colors.h"
 
 //lomse
 #include <lomse_logger.h>
@@ -816,6 +817,12 @@ void MainFrame::quit()
     if (pPlayer->is_playing())
         pPlayer->quit();
 
+#if 1
+    MidiServer *pMidiServer = m_appScope.get_midi_server();
+    pMidiServer->save_user_preferences();
+    Colors *pColors = m_appScope.get_colors();
+    pColors->save_user_preferences();
+#endif
     save_preferences();
 
     bool fTry = true;

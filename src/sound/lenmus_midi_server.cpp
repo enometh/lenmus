@@ -468,7 +468,9 @@ MidiServer::MidiServer(ApplicationScope& appScope)
 //---------------------------------------------------------------------------------------
 MidiServer::~MidiServer()
 {
+#if 0 // do this when quitting and not inside a destructor
     save_user_preferences();
+#endif
 
     delete m_pFluidSynth;
     delete m_pExtSynth;
