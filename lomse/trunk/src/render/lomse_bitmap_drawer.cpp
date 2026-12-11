@@ -1027,7 +1027,13 @@ void BitmapDrawer::circle(LUnits xCenter, LUnits yCenter, LUnits radius)
 void BitmapDrawer::line(LUnits x1, LUnits y1, LUnits x2, LUnits y2,
                         LUnits width, ELineEdge nEdge)
 {
-    double alpha = atan((y2 - y1) / (x2 - x1));
+#if 0
+  if ((x2 - x1) == 0) {
+    fprintf(stderr, "MITIGATE: line: x2 = x1 = %g\n", x2 - x1);
+    return;
+  }
+#endif
+    double alpha = (x2 == x1) ? 1.5707963267948966l : atan((y2 - y1) / (x2 - x1));
 
     switch(nEdge)
     {
