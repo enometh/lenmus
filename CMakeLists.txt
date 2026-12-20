@@ -665,6 +665,16 @@ ELSE(FLUIDSYNTH_FOUND)
     message(STATUS "FLUIDSYNTH_DIR = $ENV{FLUIDSYNTH_DIR}")
 ENDIF(FLUIDSYNTH_FOUND)
 
+# 23cdd46 add -ggdb when compiling source files
+set(Debug_wtf_SOURCES
+#	${LOMSE_ROOT_DIR}/src/file_system/lomse_image_reader.cpp
+	)
+
+set_source_files_properties(${Debug_wtf_SOURCES}
+  PROPERTIES
+  COMPILE_FLAGS "-ggdb -O0")
+
+
 # Check for Lomse (only if not building from Lomse sources)
 if (LENMUS_USE_LOMSE_SOURCES)
     include_directories(
